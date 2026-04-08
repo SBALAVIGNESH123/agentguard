@@ -1,0 +1,22 @@
+{
+  "name": "agent-guard",
+  "version": "1.0.0",
+  "description": "The permission layer for AI agents — TypeScript/JavaScript SDK",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "license": "MIT",
+  "author": "Bala Vignesh S <balavignesh449@gmail.com>",
+  "keywords": ["ai", "agents", "permissions", "security", "governance", "llm"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SBALAVIGNESH123/agentguard"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepublish": "npm run build"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  },
+  "files": ["dist/", "README.md", "LICENSE"]
+}

@@ -1,0 +1,28 @@
+services:
+  agentguard:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      # - API_KEY=your-secret-key
+      # - DASHBOARD_KEY=your-dashboard-key
+      # - CORS_ORIGIN=https://yourdomain.com
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:3000/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  simulator:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ./simulator:/app
+    command: node demo.mjs
+    environment:
+      - SERVER=http://agentguard:3000
+    depends_on:
+      agentguard:
+        condition: service_healthy
